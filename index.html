@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="品川・白金台の静かなプライベートネイルサロン Elixir Nail（エリクシール ネイル）。ニュアンスネイルや上品な大人のためのネイルデザインをご提案。落ち着いた空間で特別なひとときを。">
+    <title>Elixir Nail | 大人のための上品プライベートネイルサロン</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & BASE STYLES
+           ========================================================================== */
+        :root {
+            --color-bg-base: #FAF9F6;      /* 柔らかい生成り・オフホワイト */
+            --color-bg-sub: #F4F1EC;       /* 柔らかなグレージュ */
+            --color-text-main: #2C2A29;     /* 誠実で優しいチャコールグレー */
+            --color-text-sub: #6D6964;      /* 落ち着いたニュアンスグレー */
+            --color-accent-gold: #C5A880;   /* 上品で控えめなゴールド */
+            --color-accent-gold-hover: #B2956D;
+            --color-white: #FFFFFF;
+            
+            --font-en: 'Cormorant Garamond', serif;
+            --font-jp: 'Noto Serif JP', serif;
+            
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition-quick: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--color-bg-base);
+            color: var(--color-text-main);
+            font-family: var(--font-jp);
+            line-height: 1.8;
+            letter-spacing: 0.08em;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-quick);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            vertical-align: middle;
+        }
+
+        /* 共通セクションスタイル */
+        section {
+            padding: 100px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 20px;
+            }
+        }
+
+        /* セクション見出し */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title-en {
+            font-family: var(--font-en);
+            font-size: 2.8rem;
+            font-weight: 300;
+            color: var(--color-accent-gold);
+            letter-spacing: 0.15em;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .section-title-jp {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--color-text-sub);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        /* ボタン共通 */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            font-family: var(--font-jp);
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-align: center;
+            border: 1px solid var(--color-accent-gold);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            background: transparent;
+        }
+
+        .btn-gold {
+            background-color: var(--color-accent-gold);
+            color: var(--color-white);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--color-accent-gold-hover);
+            border-color: var(--color-accent-gold-hover);
+            letter-spacing: 0.2em;
+        }
+
+        .btn-outline {
+            color: var(--color-text-main);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-text-main);
+            color: var(--color-bg-base);
+            border-color: var(--color-text-main);
+        }
+
+        /* スクロールアニメーション用クラス */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           2. HEADER (NAVIGATION)
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header.scrolled {
+            padding: 16px 48px;
+            background-color: rgba(250, 249, 246, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid rgba(197, 168, 128, 0.1);
+        }
+
+        .logo {
+            font-family: var(--font-en);
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            color: var(--color-text-main);
+        }
+
+        .logo span {
+            color: var(--color-accent-gold);
+            font-size: 1.4rem;
+            margin-left: 2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-family: var(--font-en);
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            color: var(--color-text-main);
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--color-accent-gold);
+            transition: var(--transition-quick);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-btn {
+            padding: 10px 24px;
+            font-size: 0.8rem;
+        }
+
+        /* ハンバーガーメニュー */
+        .burger-menu {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+
+        .burger-bar {
+            display: block;
+            width: 25px;
+            height: 1px;
+            margin: 6px 0;
+            background-color: var(--color-text-main);
+            transition: var(--transition-quick);
+        }
+
+        @media (max-width: 992px) {
+            header {
+                padding: 20px 24px;
+            }
+            header.scrolled {
+                padding: 14px 24px;
+            }
+            .burger-menu {
+                display: block;
+            }
+            
+            /* スマホナビゲーション */
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 320px;
+                height: 100vh;
+                background-color: var(--color-bg-base);
+                box-shadow: -5px 0 30px rgba(0, 0, 0, 0.05);
+                flex-direction: column;
+                justify-content: center;
+                gap: 50px;
+                transition: var(--transition-smooth);
+                padding: 40px;
+                z-index: 999;
+            }
+            nav.open {
+                right: 0;
+            }
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 28px;
+            }
+            .nav-links a {
+                font-size: 1.15rem;
+            }
+            
+            /* ハンバーガーアニメーション */
+            .burger-menu.open .burger-bar:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            .burger-menu.open .burger-bar:nth-child(2) {
+                opacity: 0;
+            }
+            .burger-menu.open .burger-bar:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+        }
+
+        /* ==========================================================================
+           3. HERO (MAIN VISUAL)
+           ========================================================================== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--color-white);
+            overflow: hidden;
+        }
+
+        /* 背景画像 */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.2)), url('./images/hero.png');
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.05);
+            animation: zoomOutBg 10s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 1;
+        }
+
+        @keyframes zoomOutBg {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-family: var(--font-en);
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1.5s cubic-bezier(0.25, 1, 0.5, 1) 0.5s forwards;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-jp);
+            font-size: 1.05rem;
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            line-height: 2;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.5s cubic-bezier(0.25, 1, 0.5, 1) 0.9s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* スクロールダウンの指示 */
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: var(--color-white);
+            font-family: var(--font-en);
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+        }
+
+        .scroll-down::after {
+            content: '';
+            width: 1px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.5);
+            display: block;
+            position: relative;
+            animation: scrollLine 2s infinite ease-in-out;
+        }
+
+        @keyframes scrollLine {
+            0% {
+                transform: scaleY(0);
+                transform-origin: top;
+            }
+            50% {
+                transform: scaleY(1);
+                transform-origin: top;
+            }
+            50.1% {
+                transform: scaleY(1);
+                transform-origin: bottom;
+            }
+            100% {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-subtitle {
+                font-size: 0.9rem;
+                line-height: 1.8;
+            }
+        }
+
+        /* ==========================================================================
+           4. CONCEPT
+           ========================================================================== */
+        .concept-container {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .concept-text {
+            flex: 1;
+        }
+
+        .concept-image-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        /* 装飾的なゴールドフレーム */
+        .concept-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--color-accent-gold);
+            z-index: -1;
+        }
+
+        .concept-img {
+            width: 100%;
+            object-fit: cover;
+            aspect-ratio: 4 / 3;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .concept-heading {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--color-text-main);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .concept-desc {
+            color: var(--color-text-sub);
+            font-size: 0.95rem;
+            line-height: 2;
+            margin-bottom: 24px;
+        }
+
+        .concept-desc:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 992px) {
+            .concept-container {
+                flex-direction: column;
+                gap: 50px;
+            }
+            .concept-image-wrapper {
+                width: 90%;
+                margin-left: 10%;
+            }
+        }
+
+        /* ==========================================================================
+           5. MENU & PRICING
+           ========================================================================== */
+        .menu-section {
+            background-color: var(--color-bg-sub);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .menu-category {
+            background-color: var(--color-bg-base);
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border: 1px solid rgba(197, 168, 128, 0.15);
+        }
+
+        .category-name {
+            font-family: var(--font-en);
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--color-accent-gold);
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: 0.1em;
+            position: relative;
+        }
+
+        .category-name::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 1px;
+            background-color: var(--color-accent-gold);
+            margin: 12px auto 0;
+        }
+
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .menu-table tr {
+            border-bottom: 1px dashed rgba(197, 168, 128, 0.25);
+        }
+
+        .menu-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-info {
+            padding: 20px 0;
+            text-align: left;
+        }
+
+        .menu-item-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-text-main);
+            margin-bottom: 4px;
+        }
+
+        .menu-item-desc {
+            font-size: 0.8rem;
+            color: var(--color-text-sub);
+            line-height: 1.6;
+        }
+
+        .menu-item-price {
+            padding: 20px 0;
+            text-align: right;
+            font-family: var(--font-en);
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: var(--color-accent-gold);
+            vertical-align: top;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 992px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .menu-category {
+                padding: 30px 20px;
+            }
+        }
+
+        /* ==========================================================================
+           6. GALLERY
+           ========================================================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        /* ホバー時のオーバーレイ */
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(44, 42, 41, 0.7); /* チャコールグレーの半透明 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition-smooth);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay-title {
+            color: var(--color-bg-base);
+            font-family: var(--font-en);
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+        }
+
+        .gallery-overlay-desc {
+            color: var(--color-accent-gold);
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 992px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+
+        /* ==========================================================================
+           7. ABOUT (NAILIST)
+           ========================================================================== */
+        .about-section {
+            background-color: var(--color-bg-sub);
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .about-profile-img {
+            width: 320px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid var(--color-accent-gold);
+            padding: 8px;
+            background-color: var(--color-white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .about-content {
+            flex: 1.5;
+        }
+
+        .nailist-role {
+            font-family: var(--font-en);
+            font-size: 1.1rem;
+            color: var(--color-accent-gold);
+            letter-spacing: 0.15em;
+            margin-bottom: 4px;
+        }
+
+        .nailist-name {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+        .nailist-name span {
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: var(--color-text-sub);
+            margin-left: 12px;
+            letter-spacing: 0.1em;
+        }
+
+        .nailist-bio {
+            font-size: 0.95rem;
+            color: var(--color-text-sub);
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .nailist-career {
+            border-top: 1px solid rgba(197, 168, 128, 0.3);
+            padding-top: 24px;
+        }
+
+        .nailist-career-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .nailist-career-list {
+            list-style: none;
+            font-size: 0.85rem;
+            color: var(--color-text-sub);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nailist-career-list li {
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .nailist-career-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: var(--color-accent-gold);
+        }
+
+        @media (max-width: 992px) {
+            .about-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .about-profile-img {
+                width: 240px;
+                height: 240px;
+            }
+            .about-content {
+                width: 100%;
+            }
+        }
+
+        /* ==========================================================================
+           8. ACCESS & SHOP INFO
+           ========================================================================== */
+        .access-container {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        .access-info {
+            flex: 1;
+        }
+
+        .access-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .access-table th, .access-table td {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        .access-table th {
+            width: 120px;
+            font-weight: 600;
+            color: var(--color-text-main);
+        }
+
+        .access-table td {
+            color: var(--color-text-sub);
+        }
+
+        .access-note {
+            font-size: 0.8rem;
+            color: var(--color-text-sub);
+            line-height: 1.6;
+        }
+
+        .access-map {
+            flex: 1.2;
+            width: 100%;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            filter: grayscale(1) contrast(1.05) opacity(0.85); /* 高級感のためのモノクロームマップ */
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(197, 168, 128, 0.2);
+        }
+
+        .access-map:hover {
+            filter: grayscale(0.2) contrast(1) opacity(1);
+        }
+
+        .access-map iframe {
+            display: block;
+        }
+
+        @media (max-width: 992px) {
+            .access-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .access-map {
+                height: 300px;
+            }
+        }
+
+        /* ==========================================================================
+           9. FOOTER & RESERVATION
+           ========================================================================== */
+        .footer-reserve {
+            background-color: var(--color-text-main);
+            color: var(--color-white);
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+        }
+
+        .footer-reserve-title {
+            font-family: var(--font-en);
+            font-size: 2.8rem;
+            font-weight: 300;
+            color: var(--color-accent-gold);
+            letter-spacing: 0.15em;
+            margin-bottom: 12px;
+        }
+
+        .footer-reserve-subtitle {
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            color: var(--color-bg-sub);
+            margin-bottom: 48px;
+        }
+
+        .reserve-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .btn-reserve {
+            flex: 1;
+            padding: 18px 24px;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px solid transparent;
+        }
+
+        /* ホットペッパー風のくすんだピンクではなく、サロンイメージに合わせた上品なゴールド */
+        .btn-reserve-hpb {
+            background-color: var(--color-accent-gold);
+            color: var(--color-white);
+        }
+
+        .btn-reserve-hpb:hover {
+            background-color: var(--color-accent-gold-hover);
+            letter-spacing: 0.12em;
+        }
+
+        /* LINEボタン */
+        .btn-reserve-line {
+            background-color: transparent;
+            border-color: rgba(255, 255, 255, 0.4);
+            color: var(--color-white);
+        }
+
+        .btn-reserve-line:hover {
+            background-color: var(--color-white);
+            color: var(--color-text-main);
+            border-color: var(--color-white);
+        }
+
+        /* アイコン */
+        .btn-icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent-gold);
+        }
+
+        .copyright {
+            font-family: var(--font-en);
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.1em;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .reserve-buttons {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .btn-reserve {
+                width: 100%;
+            }
+            .footer-links {
+                flex-wrap: wrap;
+                gap: 16px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+       HEADER (NAVIGATION)
+       ========================================================================== -->
+    <header id="header">
+        <a href="#" class="logo">ELIXIR<span>.</span></a>
+        
+        <button class="burger-menu" id="burgerMenu" aria-label="メニューを開閉する">
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+        </button>
+
+        <nav id="nav">
+            <ul class="nav-links">
+                <li><a href="#concept" onclick="closeMenu()">Concept</a></li>
+                <li><a href="#menu" onclick="closeMenu()">Menu</a></li>
+                <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#access" onclick="closeMenu()">Access</a></li>
+            </ul>
+            <a href="#reserve" class="btn btn-gold header-btn" onclick="closeMenu()">Book Now</a>
+        </nav>
+    </header>
+
+    <main>
+    <!-- ==========================================================================
+       HERO (MAIN VISUAL)
+       ========================================================================== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Beautiful Nuance Nails</h1>
+            <p class="hero-subtitle">
+                指先から始まる、心地よい日常の美しさ。<br>
+                大人女性のためのプライベート空間。
+            </p>
+            <a href="#reserve" class="btn btn-gold">ご予約・お問い合わせ</a>
+        </div>
+        <div class="scroll-down">
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       CONCEPT
+       ========================================================================== -->
+    <section class="concept reveal" id="concept">
+        <div class="concept-container">
+            <div class="concept-text">
+                <div class="section-header" style="text-align: left; margin-bottom: 40px;">
+                    <h2 class="section-title-en">Concept</h2>
+                    <span class="section-title-jp">サロンのこだわり</span>
+                </div>
+                <h3 class="concept-heading">爪本来の美しさを引き出し、<br>日常に溶け込む上質なデザインを。</h3>
+                <p class="concept-desc">
+                    Elixir（エリクシール）は、大人の女性がほっと一息つける完全プライベートのネイルサロンです。お一人おひとりのライフスタイルと爪の健康に寄り添い、優しく美しい手元を演出します。
+                </p>
+                <p class="concept-desc">
+                    当サロンが最も得意とするのは、絶妙なニュアンスネイル。光の当たり方で表情を変える上品な輝きと、肌なじみの良い柔らかな色彩で、あなたの魅力を引き出す「飽きないネイル」をご提案いたします。
+                </p>
+            </div>
+            <div class="concept-image-wrapper">
+                <img src="./images/concept.png" alt="落ち着いたプライベートサロンの内観" class="concept-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       MENU & PRICING
+       ========================================================================== -->
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <h2 class="section-title-en">Menu</h2>
+            <span class="section-title-jp">メニュー・料金</span>
+        </div>
+        
+        <div class="menu-grid reveal">
+            <!-- Hand Gel Menu -->
+            <div class="menu-category">
+                <h3 class="category-name">Hand Gel</h3>
+                <table class="menu-table">
+                    <tr>
+                        <td class="menu-item-info">
+                            <div class="menu-item-name">クリアジェル</div>
+                            <div class="menu-item-desc">爪を保護し美しく整えます（ケア・整爪込）</div>
+                        </td>
+                        <td class="menu-item-price">¥ 5,500</td>
+                    </tr>
+                    <tr>
+                        <td class="menu-item-info">
+                            <div class="menu-item-name">ワンカラー / グラデーション</div>
+                            <div class="menu-item-desc">シンプルで上品な単色塗り（丁寧な甘皮ケア込）</div>
+                        </td>
+                        <td class="menu-item-price">¥ 6,600</td>
+                    </tr>
+                    <tr>
+                        <td class="menu-item-info">
+                            <div class="menu-item-name">ニュアンスデザイン</div>
+                            <div class="menu-item-desc">当店おすすめ。日常に馴染む上品なニュアンスアート</div>
+                        </td>
+                        <td class="menu-item-price">¥ 8,800</td>
+                    </tr>
+                    <tr>
+                        <td class="menu-item-info">
+                            <div class="menu-item-name">プレミアムデザイン</div>
+                            <div class="menu-item-desc">持ち込みアートやボリューム感のあるデザインをご希望の方に</div>
+                        </td>
+                        <td class="menu-item-price">¥ 11,000</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Foot Gel & Care Menu -->
+            <div class="menu-category">
+                <h3 class="category-name">Foot & Care</h3>
+                <table class="menu-table">
+                    <tr>
+                        <td class="menu-item-info">
+                            <div class="menu-item-name">フット ワンカラー</div>
+                            <div class="menu-item-desc">フットバスと丁寧なケアが含まれたシンプルプラン</div>
+                        </td>
+                        <td class="menu-item-price">¥ 7,700</td>
+                    </tr>
+                    <tr>
+                        <td class="menu-item-info">
+                            <div class="menu-item-name">フット ニュアンス</div>
+                            <div class="menu-item-desc">親指のアートを中心とした大人可愛いデザイン</div>
+                        </td>
+                        <td class="menu-item-price">¥ 9,900</td>
+                    </tr>
+                    <tr>
+                        <td class="menu-item-info">
+                            <div class="menu-item-name">ネイルケアコース</div>
+                            <div class="menu-item-desc">整爪、丁寧な甘皮処理、表面磨き、オイル保湿</div>
+                        </td>
+                        <td class="menu-item-price">¥ 3,800</td>
+                    </tr>
+                    <tr>
+                        <td class="menu-item-info">
+                            <div class="menu-item-name">付け替えオフ（自店/他店）</div>
+                            <div class="menu-item-desc">ジェル付け替え時のオフ料金です</div>
+                        </td>
+                        <td class="menu-item-price">¥ 0 / 1,100</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       GALLERY
+       ========================================================================== -->
+    <section class="gallery" id="gallery">
+        <div class="section-header">
+            <h2 class="section-title-en">Gallery</h2>
+            <span class="section-title-jp">施術実績</span>
+        </div>
+        
+        <div class="gallery-grid reveal">
+            <div class="gallery-item">
+                <img src="./images/nail1.png" alt="大人の上品なゴールドニュアンスネイル" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-overlay-title">Nuance Design</h3>
+                    <p class="gallery-overlay-desc">上品なゴールド箔とグレージュ</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./images/nail2.png" alt="モダンな極細フレンチネイル" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-overlay-title">Skinny French</h3>
+                    <p class="gallery-overlay-desc">ベージュベースに極細ゴールドライン</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./images/nail3.png" alt="淡いピンクと奥行きのある天然石風ネイル" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-overlay-title">Stone Art</h3>
+                    <p class="gallery-overlay-desc">透明感ある天然石調の奥行きデザイン</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="./images/nail4.png" alt="立体的な極細ワイヤーアートネイル" class="gallery-img">
+                <div class="gallery-overlay">
+                    <h3 class="gallery-overlay-title">Wire Accent</h3>
+                    <p class="gallery-overlay-desc">上品なワイヤーと小さなパール</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       ABOUT (NAILIST)
+       ========================================================================== -->
+    <section class="about-section" id="about">
+        <div class="about-container reveal">
+            <div class="about-image">
+                <img src="./images/profile.png" alt="ネイリストのポートレート" class="about-profile-img">
+            </div>
+            <div class="about-content">
+                <span class="nailist-role">Nailist / Owner</span>
+                <h3 class="nailist-name">Mai<span>山崎 麻衣</span></h3>
+                <p class="nailist-bio">
+                    爪本来の美しさを引き出し、日常にそっと溶け込みつつ、ふとした瞬間に心が弾むようなネイルデザインを大切にしています。お仕事や家事、育児でお忙しい毎日の中で、ここへ来る時間が何よりの癒やしとなりますよう、誠実な技術と丁寧な接客でお迎えいたします。
+                </p>
+                <div class="nailist-career">
+                    <h4 class="nailist-career-title">Qualifications & Career</h4>
+                    <ul class="nailist-career-list">
+                        <li>JNECネイリスト技能検定 1級</li>
+                        <li>JNAジェルネイル技能検定 上級</li>
+                        <li>ネイルサロン衛生管理士</li>
+                        <li>都内大手ネイルサロンにて店長・エデュケーターとして8年間勤務</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       ACCESS & SHOP INFO
+       ========================================================================== -->
+    <section class="access" id="access">
+        <div class="section-header">
+            <h2 class="section-title-en">Access</h2>
+            <span class="section-title-jp">アクセス・サロン情報</span>
+        </div>
+        
+        <div class="access-container reveal">
+            <div class="access-info">
+                <table class="access-table">
+                    <tr>
+                        <th>サロン名</th>
+                        <td>Elixir Nail（エリクシール ネイル）</td>
+                    </tr>
+                    <tr>
+                        <th>所在地</th>
+                        <td>〒141-0021 東京都品川区上大崎x-x-x<br>メゾン・ド・フルール白金 302号室<br>（目黒駅・白金台駅より徒歩5分）</td>
+                    </tr>
+                    <tr>
+                        <th>営業時間</th>
+                        <td>10:00 〜 20:00（最終受付 18:00）</td>
+                    </tr>
+                    <tr>
+                        <th>定休日</th>
+                        <td>不定休</td>
+                    </tr>
+                    <tr>
+                        <th>お支払い</th>
+                        <td>現金 / 各種クレジットカード / QR決済（PayPay）</td>
+                    </tr>
+                </table>
+                <p class="access-note">※完全予約制のプライベートサロンのため、詳細な部屋番号はご予約確定時にLINEまたはメールにてご案内いたします。</p>
+            </div>
+            
+            <div class="access-map">
+                <!-- Google Maps (Tokyo Station Dummy structured elegantly) -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.062867822996!2d139.7136015!3d35.6335122!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b19d45e9987%3A0xc34b3e8e19c001f!2z55uu6buS6aeF!5e0!3m2!1sja!2sjp!4v1716770000000!5m2!1sja!2sjp" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- ==========================================================================
+       FOOTER & RESERVATION
+       ========================================================================== -->
+    <footer class="footer-reserve" id="reserve">
+        <h2 class="footer-reserve-title">Reservation</h2>
+        <p class="footer-reserve-subtitle">ご予約・お問い合わせ</p>
+        
+        <div class="reserve-buttons">
+            <!-- LINE予約リンク -->
+            <a href="https://line.me/R/ti/p/@example" target="_blank" rel="noopener noreferrer" class="btn btn-reserve btn-reserve-line">
+                <!-- Simple SVG LINE Icon -->
+                <svg class="btn-icon" viewBox="0 0 24 24">
+                    <path d="M24 10.3c0-4.7-4.8-8.5-10.7-8.5S2.6 5.6 2.6 10.3c0 4.2 3.8 7.7 9 8.4.3.1.8.2.9.6.1.3 0 .7-.1 1l-.5 2.1c-.1.6-.7 2.4.8 1.6 1.6-.9 8.5-5 11.6-8.6 3.8-3.4 3.8-7.7 3.8-7.7z"/>
+                </svg>
+                公式LINEから予約する
+            </a>
+            <!-- ホットペッパービューティー予約リンク -->
+            <a href="https://beauty.hotpepper.jp/" target="_blank" rel="noopener noreferrer" class="btn btn-reserve btn-reserve-hpb">
+                <!-- Calendar Icon -->
+                <svg class="btn-icon" viewBox="0 0 24 24">
+                    <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/>
+                </svg>
+                ネット予約 (Hot Pepper)
+            </a>
+        </div>
+        
+        <ul class="footer-links">
+            <li><a href="#concept">Concept</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#access">Access</a></li>
+        </ul>
+        
+        <p class="copyright">&copy; Elixir Nail. All Rights Reserved.</p>
+    </footer>
+
+    <!-- ==========================================================================
+       JAVASCRIPT
+       ========================================================================== -->
+    <script>
+        // 1. スクロール時のヘッダー背景色切り替え
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. モバイルナビゲーションの開閉
+        const burgerMenu = document.getElementById('burgerMenu');
+        const nav = document.getElementById('nav');
+
+        burgerMenu.addEventListener('click', () => {
+            burgerMenu.classList.toggle('open');
+            nav.classList.toggle('open');
+        });
+
+        function closeMenu() {
+            burgerMenu.classList.remove('open');
+            nav.classList.remove('open');
+        }
+
+        // 3. スクロールフェードイン効果 (IntersectionObserver)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // 一度フェードインしたら監視を解除
+                }
+            });
+        }, {
+            threshold: 0.1, // 10%表示されたら実行
+            rootMargin: '0px 0px -50px 0px' // 少し早めにトリガー
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
